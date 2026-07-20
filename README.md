@@ -166,6 +166,7 @@ const StarComponent1 = starComponents[0];
 | `noise`               | _Boolean_ | true    | Whether to add noise to the shape or not.                                                                                                                |
 | `index`               | _Number_  | random  | The index of shape within the shape [category](#categories), it would randomly select a shape from the category if type prop given. index starts from 0. |
 | `random`              | _Boolean_ | false   | If set true it will select a random component                                                                                                            |
+| `color`               | _String_  | none    | Overrides internal shape fills. Use CSS colors like `#22c55e` or `currentColor` to style with Tailwind text color utilities.                            |
 
 #### notes
 > Index starts from number 0, so if you want to retrieve the first shape of any category, you would use the index number 0.
@@ -200,7 +201,7 @@ import { Star } from 'coolshapes-react';
 
 export const Shape = () => {
   return(
-    <Star className={"myshape"}/>
+    <Star className={"myshape"} color="currentColor"/>
   )
 }
 ```
@@ -210,6 +211,11 @@ export const Shape = () => {
   width: 100%;
   max-height: 48px;
 }
+```
+
+```jsx
+// tailwind example
+<Star className="text-emerald-500" color="currentColor" />
 ```
 #### Builds
 
