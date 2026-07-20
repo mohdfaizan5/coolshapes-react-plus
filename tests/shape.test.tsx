@@ -123,3 +123,35 @@ describe("Using coolshape component with noise prop", () => {
     expect(ShapeComponent.querySelector(`#cs_noise_1_${shapeId}`)).toBeFalsy();
   });
 });
+
+describe("using color prop customization", () => {
+  it("it should attach css variable color override for shapes", () => {
+    const testID = "shape-with-color";
+    const { getByTestId } = render(
+      <Star data-testid={testID} index={0} color="#22c55e" />
+    );
+    const ShapeComponent = getByTestId(testID);
+    expect(ShapeComponent.getAttribute("data-coolshapes-color")).toBe("true");
+    expect(
+      ShapeComponent.style.getPropertyValue("--coolshapes-color")
+    ).toBe("#22c55e");
+    expect(ShapeComponent.querySelector("style")).toBeTruthy();
+  });
+
+  it("it should support currentColor for tailwind text color classes", () => {
+    const testID = "shape-with-current-color";
+    const { getByTestId } = render(
+      <Star
+        data-testid={testID}
+        index={0}
+        color="currentColor"
+        className="text-indigo-500"
+      />
+    );
+    const ShapeComponent = getByTestId(testID);
+    expect(ShapeComponent.classList.contains("text-indigo-500")).toBeTruthy();
+    expect(
+      ShapeComponent.style.getPropertyValue("--coolshapes-color")
+    ).toBe("currentColor");
+  });
+});
