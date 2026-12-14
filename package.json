@@ -1,7 +1,7 @@
 {
   "name": "coolshapes-plus-react",
-  "version": "1.0.0",
-  "description": "A modified fork of coolshapes-react. A react component library for coolshapes with little grainy gradients.",
+  "version": "2.0.0",
+  "description": "A modified fork of coolshapes-react. A React component library for coolshapes with little grainy gradients.",
   "keywords": [
     "coolshapes",
     "shapes",
