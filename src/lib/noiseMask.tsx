@@ -14,6 +14,7 @@ const NoiseMask = ({
           <g style={{ mixBlendMode: "overlay" }} mask={`url(#cs_mask_1_${id})`}>
             <path
               fill="gray"
+              data-coolshapes-noise=""
               stroke="transparent"
               d="M200 0H0v200h200V0z"
               filter={`url(#cs_noise_1_${id})`}

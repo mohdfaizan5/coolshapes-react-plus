@@ -60,12 +60,13 @@ const ShapeBase = forwardRef<SVGSVGElement, BaseProps>((props, ref) => {
       width={size || defaultWidth}
       height={size || defaultHeight}
       {...rest}
-      data-coolshapes-color={Boolean(color)}
+      data-coolshapes-color={color ? "true" : undefined}
       style={customStyles}
       className={`${defaultClassName} ${iconName} ${className || ""}`}>
       {color ? (
         <style>
-          {`[data-coolshapes-color="true"] [fill]:not([fill="none"]) { fill: var(--coolshapes-color, currentColor) !important; }`}
+          {/* Recolor every filled element except the noise layer, so the grain stays visible. */}
+          {`[data-coolshapes-color="true"] [fill]:not([fill="none"]):not([data-coolshapes-noise]) { fill: var(--coolshapes-color, currentColor) !important; }`}
         </style>
       ) : null}
       {children}

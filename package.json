@@ -1,7 +1,7 @@
 {
-  "name": "coolshapes-react",
-  "version": "1.0.4",
-  "description": "A react component library for coolshapes with little grainy gradients.",
+  "name": "coolshapes-plus-react",
+  "version": "1.0.0",
+  "description": "A modified fork of coolshapes-react. A react component library for coolshapes with little grainy gradients.",
   "keywords": [
     "coolshapes",
     "shapes",
@@ -28,30 +28,22 @@
     "build": "npm run clean && rollup --config",
     "test": "vitest --config ./vitest.config.mjs run",
     "clean": "rm -rf dist",
-    "reformat": "prettier . --write"
+    "reformat": "prettier . --write",
+    "preview": "npm run build && node playground/render-static.mjs"
   },
-  "author": {
-    "name": "realvjy",
-    "email": "realvjy@gmail.com",
-    "twitter": "https://x.com/realvjy",
-    "url": "https://vjy.me"
-  },
+  "author": "mohdfaizan5",
   "contributors": [
-    {
-      "name": "0xgreenapple",
-      "url": "https://greenapple.one",
-      "email": "0xgreenapple@gmail.com"
-    }
+    "realvjy",
+    "0xgreenapple"
   ],
   "license": "MIT",
-  "homepage": "https://www.coolshap.es/",
+  "homepage": "https://github.com/mohdfaizan5/coolshapes-react-plus",
   "repository": {
     "type": "git",
-    "url": "https://github.com/realvjy/coolshapes-react"
+    "url": "git+https://github.com/mohdfaizan5/coolshapes-react-plus.git"
   },
   "bugs": {
-    "url": "https://github.com/realvjy/coolshapes-react/issues",
-    "email": "realvjy@gmail.com"
+    "url": "https://github.com/mohdfaizan5/coolshapes-react-plus/issues"
   },
   "engines": {
     "node": ">=14.0.0"
@@ -81,5 +73,8 @@
     "tslib": "^2.6.2",
     "typescript": "^5.3.3",
     "vitest": "^1.3.1"
+  },
+  "allowScripts": {
+    "file:..": true
   }
 }

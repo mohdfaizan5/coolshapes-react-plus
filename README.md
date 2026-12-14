@@ -1,17 +1,29 @@
 [![Coolshapes](https://coolshap.es/preview.jpg)](https://coolshap.es)
 
-# <p align=center>Coolshapes</p>
+# <p align=center>Coolshapes Plus</p>
+
+> **Forked from [coolshapes-react](https://github.com/realvjy/coolshapes-react) by [Vijay Verma (@realvjy)](https://vjy.me)** ([X / Twitter](https://x.com/realvjy) · [coolshap.es](https://coolshap.es)).
+> All the shapes are his original work. This fork adds a few extras on top; see [What's new in Plus](#whats-new-in-plus).
 
 <p align="center">
-  <a href="https://github.com/realvjy/coolshapes-react/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/coolshapes-react" alt="license"></a>
-  <a href="https://www.npmjs.com/package/coolshapes-react"><img src="https://img.shields.io/npm/v/coolshapes-react" alt="npm package"></a>
+  <a href="https://github.com/mohdfaizan5/coolshapes-react-plus/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/coolshapes-plus-react" alt="license"></a>
+  <a href="https://www.npmjs.com/package/coolshapes-plus-react"><img src="https://img.shields.io/npm/v/coolshapes-plus-react" alt="npm package"></a>
 </p>
 
 A simple, fun project for the sake of creating some cool-looking abstract shapes with little grainy gradients crafted by [@realvjy](https://x.com/realvjy). Coolshapes is a completely open-source set of 100+ abstract shapes crafted for any design and development projects. Free for both commercial and personal use. Licensed under MIT.
 
+## What's new in Plus
+
+- **`color` prop:** recolor any shape with one CSS color (`#22c55e`, `rgb(...)`, `var(--brand)`) or with `currentColor` so Tailwind `text-*` classes work. The grainy noise texture is kept; pass `noise={false}` for a flat, clean look. See [Changing the color](#changing-the-color).
+- **Random shapes follow `type` changes:** `<Coolshape random type={...} />` now picks a new shape when `type` changes. Before, it kept the first one.
+- **Hooks fix:** `Coolshape` now calls its React hooks the same way on every render, as React requires, so switching between `index` and `random` is safe.
+- **Builds on modern Node:** the Rollup config uses the current `with { type: "json" }` import syntax, so it builds on Node 22+.
+- **Local preview:** `npm run preview` builds the library and writes a static HTML page of shapes you can open in a browser. See [Local development](#local-development).
+
 ### Table of Contents
 
-- [Coolshapes](#coolshapes)
+- [Coolshapes Plus](#coolshapes-plus)
+    - [What's new in Plus](#whats-new-in-plus)
     - [Table of Contents](#table-of-contents)
     - [Installation](#installation)
     - [How to use](#how-to-use)
@@ -22,10 +34,13 @@ A simple, fun project for the sake of creating some cool-looking abstract shapes
         - [Other Methods](#other-methods)
         - [Accessing the shapes object](#renders-the-shapes-from-all-catagories)
         - [Props](#props)
+        - [Changing the color](#changing-the-color)
+        - [Performance tips](#performance-tips)
         - [Categories](#categories)
         - [Others](#others)
             - [Classname and css](#classnames-and-css)
             - [Builds](#builds)
+    - [Local development](#local-development)
     - [Figma File](#figma-file)
     - [Credits](#credits)
     - [Contributing](#contributing)
@@ -34,13 +49,13 @@ A simple, fun project for the sake of creating some cool-looking abstract shapes
 ## Installation
 
 ```sh
-npm install coolshapes-react
+npm install coolshapes-plus-react
 ```
 
 or
 
 ```sh
-yarn add coolshapes-react
+yarn add coolshapes-plus-react
 ```
 
 ## How to use
@@ -53,7 +68,7 @@ for each category of shapes**. and, you can pass additional [props](#props) to a
 Just import the Global component `Coolshape` and it will work.
 
 ```js
-import { Coolshape } from "coolshapes-react";
+import { Coolshape } from "coolshapes-plus-react";
 
 const App = () => {
   return <Coolshape type="star" index={0} size={48} noise={true}/>;
@@ -67,7 +82,7 @@ export default App;
 You can import the component for specific category - `Star`,`Ellipse`... etc - and simply pass the index of the shape.
 
 ```js
-import { Star } from "coolshapes-react";
+import { Star } from "coolshapes-plus-react";
 
 const App = () => {
   return <Star index={0} size={48}/>;
@@ -94,7 +109,7 @@ const Component2 = () => {
 
 #### Using random shape function
 ```js
-import { getRandomShape } from "coolshapes-react";
+import { getRandomShape } from "coolshapes-plus-react";
 ```
 
 ```js
@@ -130,7 +145,7 @@ const shapes = {
 #### Renders the shapes from all categories
 
 ```jsx
-import { shapes } from "coolshapes-react";
+import { shapes } from "coolshapes-plus-react";
 
 const ShapeGrid = () => {
   return (
@@ -166,12 +181,41 @@ const StarComponent1 = starComponents[0];
 | `noise`               | _Boolean_ | true    | Whether to add noise to the shape or not.                                                                                                                |
 | `index`               | _Number_  | random  | The index of shape within the shape [category](#categories), it would randomly select a shape from the category if type prop given. index starts from 0. |
 | `random`              | _Boolean_ | false   | If set true it will select a random component                                                                                                            |
-| `color`               | _String_  | none    | Overrides internal shape fills. Use CSS colors like `#22c55e` or `currentColor` to style with Tailwind text color utilities.                            |
+| `color`               | _String_  | none    | Replaces the gradient with a single color, keeping the grain. Accepts any CSS color, or `currentColor` to follow Tailwind `text-*` classes.             |
 
 #### notes
 > Index starts from number 0, so if you want to retrieve the first shape of any category, you would use the index number 0.
 
 > The shapes are SVG components behind the hood, so it's also supports all the props that can be passed in a svg element.
+
+### Changing the color
+
+```jsx
+import { Star, Coolshape } from "coolshapes-plus-react";
+
+// a single solid color (the grain texture stays)
+<Star index={0} color="#6366f1" />
+
+// a flat color with no grain
+<Star index={0} color="#22c55e" noise={false} />
+
+// follow the text color, e.g. with Tailwind
+<Coolshape type="flower" index={2} color="currentColor" className="text-rose-500" />
+
+// CSS variables work too
+<Coolshape type="moon" index={0} color="var(--brand-color)" />
+```
+
+Leave out `color` to keep the original gradient.
+
+### Performance tips
+
+The shapes are SVGs, so they are light to download. Most of the drawing cost comes from the SVG **filters**: a large blur for the gradient and a noise generator for the grain. A few shapes on a page are fine. With many shapes, or animated ones:
+
+1. **Pass `noise={false}`.** This removes the noise filter, which costs the most.
+2. **Use `color`.** A flat shape needs less blending.
+3. **For a static decoration, export it once** as an `.svg` or `.webp` and use `<img loading="lazy" />`. The browser draws the image once and doesn't redo the filters.
+4. **Animate `transform` / `opacity`**, not `width` / `height`, so the filters aren't redrawn every frame.
 ### Categories
 
 There are a total of **115** shapes available in Coolshapes under the following categories.
@@ -197,7 +241,7 @@ There are a total of **115** shapes available in Coolshapes under the following 
 
 all the components have classname `coolshapes` assigned as default, but you can also pass custom classname of yours.
 ```jsx
-import { Star } from 'coolshapes-react';
+import { Star } from 'coolshapes-plus-react';
 
 export const Shape = () => {
   return(
@@ -224,7 +268,7 @@ We have given `umd`, `es` and `cjs` versions of the build.
 #### cjs
 
 ```js
-const Coolshapes = require("coolshapes-react");
+const Coolshapes = require("coolshapes-plus-react");
 ```
 
 Using with react in the browser
@@ -237,7 +281,7 @@ Using with react in the browser
   <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="https://unpkg.com/coolshapes-react/dist/umd/coolshapes.js"></script>
+  <script src="https://unpkg.com/coolshapes-plus-react/dist/umd/coolshapes.js"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -253,20 +297,38 @@ Using with react in the browser
 ```
 ##### unpkg
 ```
-https://unpkg.com/coolshapes-react/dist/umd/coolshapes.js
+https://unpkg.com/coolshapes-plus-react/dist/umd/coolshapes.js
 ```
+
+## Local development
+
+```sh
+npm install        # install dev dependencies
+npm test           # run the test suite (vitest + jsdom)
+npm run build      # build dist/ (cjs, esm, umd + types)
+npm run preview    # build, then write playground/static.html. Open it in a browser
+```
+
+To try your changes inside another React app before publishing, build this repo, then install it into the app by folder path:
+
+```sh
+npm install ../path/to/coolshapes-plus
+```
+
+Run `npm run build` again after each change.
 
 ## Figma File
 
 Grab it from [Figma Community](https://www.figma.com/community/file/1367467631420622345/cool-shapes-100-abstract-shapes) 
 
 ## Credits
-- Crafted by [realvjy](https://vjy.me?ref=gcs). You are always welcome to share your feedback on twitter or any other social media platform.
+- Original shapes and library crafted by [realvjy](https://vjy.me?ref=gcs) ([original repo](https://github.com/realvjy/coolshapes-react)), with [0xgreenapple](https://greenapple.one). You are always welcome to share your feedback on twitter or any other social media platform.
+- Plus fork maintained by [mohdfaizan5](https://github.com/mohdfaizan5).
 
 - [Noisy Gradients Plugin](https://www.figma.com/community/plugin/1174390287006360600/noisy-gradients) - Some of the gradients generated using **Noisy Gradients** Figma plugin 
 
 ## Contributing
-If you want to contribute, create a [pull request](https://github.com/realvjy/coolshapes-react/pulls).
+If you want to contribute, create a [pull request](https://github.com/mohdfaizan5/coolshapes-react-plus/pulls).
 
 ## Support & Donation
 
