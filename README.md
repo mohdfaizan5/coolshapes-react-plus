@@ -13,6 +13,8 @@
 A simple, fun project for the sake of creating some cool-looking abstract shapes with little grainy gradients crafted by [@realvjy](https://x.com/realvjy). Coolshapes is a completely open-source set of 100+ abstract shapes crafted for any design and development projects. Free for both commercial and personal use. Licensed under MIT.
 
 ## What's new in Plus
+<img width="1302" height="636" alt="screencapture-file-D-code-vibecoded-coolshapes-plus-playground-static-html-2026-12-14-16_32_42" src="https://github.com/user-attachments/assets/9f22f2ec-74fa-44b3-b968-8fc3b445155b" />
+
 
 - **`color` prop:** recolor any shape with one CSS color (`#22c55e`, `rgb(...)`, `var(--brand)`) or with `currentColor` so Tailwind `text-*` classes work. The grainy noise texture is kept; pass `noise={false}` for a flat, clean look. See [Changing the color](#changing-the-color).
 - **Random shapes follow `type` changes:** `<Coolshape random type={...} />` now picks a new shape when `type` changes. Before, it kept the first one.
