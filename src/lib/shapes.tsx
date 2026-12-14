@@ -19,17 +19,21 @@ interface BaseShapeOptions extends ShapeProps {
 const Coolshape: ForwardRefExoticComponent<ShapeOptions> = forwardRef(
   (options, ref) => {
     const { type, index, random, ...rest } = options;
+    const isFixed = index !== undefined && type !== undefined && !random;
 
-    if (index !== undefined && type && !random) {
-      const Shape = shapes[type][index];
-      return <Shape {...rest} ref={ref}/>
-    }
-    
+    // Hooks must run on every render, in the same order, regardless of mode.
     const [RandomShape, setRandomShape] = useState<ShapeType | null>(null);
     useEffect(() => {
-        const shape = getRandomShape({ type }) as ShapeType;
-        setRandomShape(shape);
-    }, []);
+      if (isFixed) return;
+      // Updater form: the shape is a component, which React would otherwise
+      // try to call as a state updater.
+      setRandomShape(() => getRandomShape({ type }) as ShapeType);
+    }, [isFixed, type]);
+
+    if (isFixed) {
+      const Shape = shapes[type][index];
+      return <Shape {...rest} ref={ref} />;
+    }
     if (!RandomShape) {
       return null; 
     }

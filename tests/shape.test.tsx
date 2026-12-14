@@ -1,6 +1,6 @@
 /* eslint-disable  @typescript-eslint/no-explicit-any */
 import { describe, it, expect } from "vitest";
-import { render } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
 import React, { ForwardRefExoticComponent } from "react";
 import shapes, { componentId, getRandomShape, shapeTypes } from "../src/shapes";
 import { ShapeType } from "../src/lib";
@@ -153,5 +153,57 @@ describe("using color prop customization", () => {
     expect(
       ShapeComponent.style.getPropertyValue("--coolshapes-color")
     ).toBe("currentColor");
+  });
+});
+
+describe("color prop keeps the grain texture", () => {
+  it("marks the noise layer so the color override skips it", () => {
+    const testID = "shape-color-noise";
+    const { getByTestId } = render(
+      <Star data-testid={testID} index={0} color="#22c55e" />
+    );
+    const svg = getByTestId(testID);
+    const noisePath = svg.querySelector("[data-coolshapes-noise]");
+    expect(noisePath).toBeTruthy();
+    expect(noisePath?.getAttribute("fill")).toBe("gray");
+    expect(svg.querySelector("style")?.textContent).toContain(
+      ":not([data-coolshapes-noise])"
+    );
+  });
+
+  it("does not add the color attribute when no color is given", () => {
+    const testID = "shape-no-color";
+    const { getByTestId } = render(<Star data-testid={testID} index={0} />);
+    const svg = getByTestId(testID);
+    expect(svg.hasAttribute("data-coolshapes-color")).toBeFalsy();
+    expect(svg.querySelector("style")).toBeFalsy();
+  });
+});
+
+describe("Coolshape switching between fixed and random modes", () => {
+  it("switches cleanly between random and fixed modes", async () => {
+    const testID = "switching-shape";
+    const { findByTestId, getByTestId, rerender } = render(
+      <Coolshape data-testid={testID} type="star" random />
+    );
+    expect((await findByTestId(testID)).classList).toContain("coolshapes");
+    rerender(<Coolshape data-testid={testID} type="star" index={0} />);
+    expect(getByTestId(testID).classList).toContain("star-1");
+    rerender(<Coolshape data-testid={testID} type="star" random />);
+    expect(getByTestId(testID).classList).toContain("coolshapes");
+  });
+
+  it("picks a new random shape when the type changes", async () => {
+    const testID = "type-change";
+    const { findByTestId, rerender } = render(
+      <Coolshape data-testid={testID} type="star" random />
+    );
+    expect((await findByTestId(testID)).getAttribute("class")).toMatch(/star-/);
+    rerender(<Coolshape data-testid={testID} type="flower" random />);
+    await waitFor(async () =>
+      expect((await findByTestId(testID)).getAttribute("class")).toMatch(
+        /flower-/
+      )
+    );
   });
 });
